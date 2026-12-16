@@ -1,7 +1,4 @@
-﻿"""
-Generate Tables T1-T4 and figures from results/full_results_dedup.csv.
-"""
-import os
+﻿import os
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -13,7 +10,7 @@ os.makedirs("results", exist_ok=True)
 res = pd.read_csv("results/full_results_dedup.csv")
 
 
-# --- T1: clean baseline ---
+#clean baseline
 clean = res[(res.attack == "clean") & (res.condition == "no_defence")]
 t1 = (clean.groupby("model")[["Accuracy", "Recall", "Precision", "F1", "AUC", "FN", "FP"]]
         .agg(["mean", "std"]).round(4))
@@ -21,7 +18,7 @@ t1.to_csv("results/T1_clean_baseline.csv")
 print("T1 saved")
 
 
-# --- T2: poisoning grid ---
+#poisoning grid
 nd = res[res.condition == "no_defence"].copy()
 t2 = nd.groupby(["model", "attack", "rate"]).agg(
         Accuracy=("Accuracy", "mean"),
@@ -38,8 +35,6 @@ t2["FP_per_364"] = (t2["FP"] * 5).round(1)
 t2.to_csv("results/T2_poisoning.csv", index=False)
 print("T2 saved")
 
-
-# --- T3: defence summary ---
 d = res[res.condition.str.startswith("defence")].copy()
 d["defence"] = d["condition"].str.extract(r"(defence\d)")
 t3 = d.groupby(["model", "attack", "rate", "condition"]).agg(
@@ -76,7 +71,7 @@ agg.to_csv("results/T3_summary.csv", index=False)
 print("T3 saved")
 
 
-# --- T3: Wilcoxon + FDR ---
+#Wilcoxon + FDR
 rows = []
 for (m, a, r, dfn), grp in d.groupby(["model", "attack", "rate", "defence"]):
     base = nd[(nd.model == m) & (nd.attack == a) & (nd.rate == r)]
@@ -99,7 +94,7 @@ w.to_csv("results/T3_wilcoxon_fdr.csv", index=False)
 print("T3 Wilcoxon saved")
 
 
-# --- T4: threshold retuning ---
+#threshold retuning
 th = res[res.condition.isin(["clean_default", "clean_tuned",
                               "poisoned_default", "poisoned_tuned",
                               "poisoned_oracle"])].copy()
@@ -114,6 +109,3 @@ t4 = th.groupby(["model", "rate", "condition"]).agg(
     ).reset_index()
 t4.to_csv("results/T4_threshold.csv", index=False)
 print("T4 saved")
-
-
-print("\nAll tables generated.")
