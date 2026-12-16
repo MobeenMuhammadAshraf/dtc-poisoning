@@ -4,20 +4,14 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.stats import wilcoxon
 from statsmodels.stats.multitest import multipletests
-
-
 os.makedirs("results", exist_ok=True)
 res = pd.read_csv("results/full_results_dedup.csv")
-
-
 #clean baseline
 clean = res[(res.attack == "clean") & (res.condition == "no_defence")]
 t1 = (clean.groupby("model")[["Accuracy", "Recall", "Precision", "F1", "AUC", "FN", "FP"]]
         .agg(["mean", "std"]).round(4))
 t1.to_csv("results/T1_clean_baseline.csv")
 print("T1 saved")
-
-
 #poisoning grid
 nd = res[res.condition == "no_defence"].copy()
 t2 = nd.groupby(["model", "attack", "rate"]).agg(
@@ -70,7 +64,6 @@ agg["delta_FN"] = (agg["FN"] - agg["FN_base"]).round(2)
 agg.to_csv("results/T3_summary.csv", index=False)
 print("T3 saved")
 
-
 #Wilcoxon + FDR
 rows = []
 for (m, a, r, dfn), grp in d.groupby(["model", "attack", "rate", "defence"]):
@@ -92,7 +85,6 @@ w["p_adj_BH"] = padj
 w["significant_BH"] = rej
 w.to_csv("results/T3_wilcoxon_fdr.csv", index=False)
 print("T3 Wilcoxon saved")
-
 
 #threshold retuning
 th = res[res.condition.isin(["clean_default", "clean_tuned",
