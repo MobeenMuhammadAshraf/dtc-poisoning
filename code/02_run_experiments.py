@@ -1,8 +1,3 @@
-"""
-Full poisoning + defence + threshold pipeline.
-
-Output: results/full_results_dedup.csv
-"""
 import os
 import time
 import numpy as np
