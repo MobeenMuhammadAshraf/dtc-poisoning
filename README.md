@@ -1,13 +1,8 @@
 # Hidden Recurrences: Robustness of Thyroid Cancer Recurrence Predictors to Targeted Training-Label Poisoning
 
-Code and data for the paper:
-
-> Mobeen Muhammad Ashraf, Iqra Ilyas. Hidden Recurrences: Robustness of Thyroid Cancer Recurrence Predictors to Targeted Training-Label Poisoning. JMIR Medical Informatics (submitted).
-
 ## Authors
 
 - **Mobeen Muhammad Ashraf** (corresponding author)
-- **Dr. Iqra Ilyas**
 
 ## Dataset
 
@@ -55,7 +50,7 @@ If you use this code, please cite:
 
     @article{ashraf2026hidden,
       title={Hidden Recurrences: Robustness of Thyroid Cancer Recurrence Predictors to Targeted Training-Label Poisoning},
-      author={Ashraf, Mobeen Muhammad and Ilyas, Iqra},
+      author={Ashraf, Mobeen Muhammad},
       journal={JMIR Medical Informatics},
       year={2026},
       note={Submitted}
